@@ -14,8 +14,10 @@ const lang = 'en' as const;
 <Layout>
   <Hero lang={lang} />
   <Marquee />
-  <About lang={lang} />
-  <Stack lang={lang} />
+  <div class="grid grid-cols-1 xl:grid-cols-[2fr_3fr]">
+    <About lang={lang} />
+    <Stack lang={lang} />
+  </div>
   <Experience lang={lang} />
   <Projects lang={lang} />
   <Contact lang={lang} />

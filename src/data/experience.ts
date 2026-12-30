@@ -57,4 +57,17 @@ export const experience: Experience[] = [
     },
     tags: ['Cybersecurity', 'Networks', 'Pentesting'],
   },
+  {
+    type: 'work',
+    title: {
+      en: 'Cybersecurity Legal Compliance and Assurance (Intern)',
+      es: 'Cybersecurity Legal Compliance and Assurance (Prácticas)',
+    },
+    organization: 'Ingeteam',
+    period: 'Feb – Jun 2027',
+    description: {
+      en: "Internship as part of the Master's in Cybersecurity.",
+      es: 'Prácticas del Máster en Ciberseguridad.',
+    },
+  },
 ];

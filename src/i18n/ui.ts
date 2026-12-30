@@ -17,8 +17,8 @@ export const ui = {
     'nav.contact':    'Contact',
 
     // Hero
-    'hero.role':      'Software Engineer\n& Cybersecurity',
-    'hero.roleShort': 'Software Engineer & Cybersecurity',
+    'hero.role':      'Cybersecurity\n& Software Engineering',
+    'hero.roleShort': 'Cybersecurity & Software Engineering',
     'hero.intro':     'Computer Engineering graduate from UPNA. Background in applied AI, automation, and full-stack development. Currently focused on cybersecurity.',
     'hero.tagline':   'Building systems that hold\nunder pressure.',
     'hero.cta.work':  'See projects',
@@ -32,7 +32,7 @@ export const ui = {
 
     // About
     'about.title':    'About',
-    'about.body':     "Computer engineer from UPNA. Currently specialising in cybersecurity — offensive security, network analysis, and security engineering. I've shipped full-stack products, applied AI tools, and automation pipelines.",
+    'about.body':     "Computer engineer from UPNA, studying a Master's in Cybersecurity. I'm most interested in GRC and Blue Team: regulatory compliance, detection engineering and industrial security. I come from software development and have shipped AI systems to production, so I also know how the things we protect are built.",
 
     // Stack
     'stack.title':      'Stack',
@@ -99,8 +99,8 @@ export const ui = {
     'nav.contact':    'Contacto',
 
     // Hero
-    'hero.role':      'Ingeniero de Software\n& Ciberseguridad',
-    'hero.roleShort': 'Ingeniero de Software & Ciberseguridad',
+    'hero.role':      'Ciberseguridad\n& Ingeniería de Software',
+    'hero.roleShort': 'Ciberseguridad & Ingeniería de Software',
     'hero.intro':     'Graduado en Ingeniería Informática por la UPNA. Experiencia en IA aplicada, automatización y desarrollo full-stack. Ahora enfocado en ciberseguridad.',
     'hero.tagline':   'Construyo sistemas que aguantan\ncuando más importa.',
     'hero.cta.work':  'Ver proyectos',
@@ -114,7 +114,7 @@ export const ui = {
 
     // About
     'about.title':    'Sobre mí',
-    'about.body':     'Ingeniero informático por la UPNA. Actualmente especializado en ciberseguridad — seguridad ofensiva, análisis de redes e ingeniería de seguridad. He lanzado productos full-stack, herramientas de IA aplicada y pipelines de automatización.',
+    'about.body':     'Ingeniero informático por la UPNA, cursando el Máster en Ciberseguridad. Me interesan sobre todo el GRC y el Blue Team: cumplimiento normativo, ingeniería de detección y seguridad industrial. Vengo del desarrollo de software y he llevado sistemas de IA a producción, así que también sé cómo se construye lo que hay que proteger.',
 
     // Stack
     'stack.title':      'Stack',

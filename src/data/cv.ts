@@ -34,8 +34,8 @@ export const cv = {
     website: 'markel108.dev',
   },
   summary: {
-    en: "Computer Engineer (UPNA) studying a Master's in Cybersecurity, with an interest in GRC and Blue Team. Joining Ingeteam in February 2027 as an intern in cybersecurity compliance and assurance. Hands-on projects in detection engineering (Sigma, Elastic), OT/ICS security (IEC 62443, Suricata), DevSecOps and regulatory compliance (ENS, GDPR, DORA). Previous professional experience building production AI systems on Azure and Docker.",
-    es: 'Ingeniero Informático (UPNA) cursando el Máster en Ciberseguridad, con interés en GRC y Blue Team. En febrero de 2027 me incorporo a Ingeteam en prácticas de cumplimiento y aseguramiento de ciberseguridad. Proyectos prácticos de ingeniería de detección (Sigma, Elastic), seguridad OT/ICS (IEC 62443, Suricata), DevSecOps y cumplimiento normativo (ENS, RGPD, DORA). Experiencia profesional previa desarrollando sistemas de IA en producción sobre Azure y Docker.',
+    en: "Computer Engineer studying a Master's in Cybersecurity, with an interest in GRC and Blue Team. Projects in detection engineering (Sigma, Elastic), OT/ICS security (IEC 62443, Suricata), DevSecOps and compliance (ENS, GDPR, DORA). Previously built AI systems in production.",
+    es: 'Ingeniero Informático cursando el Máster en Ciberseguridad, con interés en GRC y Blue Team. Proyectos de ingeniería de detección (Sigma, Elastic), seguridad OT/ICS (IEC 62443, Suricata), DevSecOps y cumplimiento (ENS, RGPD, DORA). Experiencia previa con IA en producción.',
   } as LocalizedString,
   experience: [
     {
@@ -44,11 +44,11 @@ export const cv = {
         es: 'Cybersecurity Legal Compliance and Assurance (Prácticas)',
       },
       organization: 'Ingeteam',
-      location: 'Sarriguren',
+      location: '',
       period: { en: 'Feb 2027 – Jun 2027', es: 'Feb 2027 – Jun 2027' },
       bullets: {
-        en: ['Starting 1 February 2027: full-time internship (650 h) in cybersecurity regulatory compliance and assurance.'],
-        es: ['Incorporación el 1 de febrero de 2027: 650 h a jornada completa en cumplimiento y aseguramiento de ciberseguridad.'],
+        en: ["Internship as part of the Master's in Cybersecurity."],
+        es: ['Prácticas del Máster en Ciberseguridad.'],
       },
     },
     {
@@ -58,12 +58,12 @@ export const cv = {
       period: { en: 'Jun 2026 – Sep 2026', es: 'Jun 2026 – Sep 2026' },
       bullets: {
         en: [
-          'Hired after the internship to keep shipping production features across iAItech products: LLM agents, RAG pipelines and Azure cloud services.',
-          'Owned features end to end — implementation, integration testing, Docker deployment and CI/CD with GitHub Actions — working with real clients and deadlines.',
+          'Hired after the internship: new production features for iAItech products with LLM agents, RAG and Azure.',
+          'Owned features end to end (code, integration tests, Docker, CI/CD with GitHub Actions) with real clients and deadlines.',
         ],
         es: [
           'Contratado tras las prácticas: nuevas funcionalidades en producción de iAItech con agentes LLM, RAG y Azure.',
-          'Responsable de funcionalidades de principio a fin — implementación, tests de integración, despliegue con Docker y CI/CD con GitHub Actions — con clientes y plazos reales.',
+          'Funcionalidades de principio a fin (código, tests de integración, Docker, CI/CD) con clientes y plazos reales.',
         ],
       },
     },
@@ -115,8 +115,8 @@ export const cv = {
     {
       slug: 'grc-case',
       title: {
-        en: "GRC Case Study: Payment Platform (Master's, team of 4)",
-        es: 'Caso práctico GRC: plataforma de pagos (Máster, grupo de 4)',
+        en: "GRC Case Study: Payment Platform (Master's project)",
+        es: 'Caso práctico GRC: plataforma de pagos (proyecto del Máster)',
       },
       tags: { en: ['ENS', 'GDPR', 'DORA', 'AI Act', 'ISO 22301'], es: ['ENS', 'RGPD', 'DORA', 'ISO 22301'] },
       year: '2026',
@@ -147,6 +147,17 @@ export const cv = {
         'Informe público de cobertura MITRE ATT&CK en cada merge; capturas de ataque propias en una VM Windows 11',
       ],
     },
+    'laboratorio-ot-ics': {
+      tags: ['Python', 'Docker', 'Suricata', 'Modbus', 'MITRE ATT&CK', 'IEC 62443', 'nftables'],
+      en: [
+        'Modbus TCP attack on a virtual PLC, mapped to MITRE ATT&CK for ICS and detected with custom Suricata rules',
+        'IEC 62443 segmentation enforced with nftables: the same unauthorised write is then blocked at the router',
+      ],
+      es: [
+        'Ataque Modbus TCP a un PLC virtual, mapeado a MITRE ATT&CK for ICS y detectado con reglas Suricata propias',
+        'Segmentación IEC 62443 aplicada con nftables: la misma escritura no autorizada queda bloqueada en el router',
+      ],
+    },
   } as Record<string, { tags: string[]; en: string[]; es: string[] }>,
   skills: [
     {
@@ -175,6 +186,13 @@ export const cv = {
     {
       label: { en: 'AI & Data', es: 'IA y datos' },
       items: 'LLM, RAG, Embeddings, Vector DBs, OCR, NLP, OpenAI API, ElevenLabs, Playwright (RPA)',
+    },
+    {
+      label: { en: 'Building with AI', es: 'Desarrollo con IA' },
+      items: {
+        en: 'Spec-Driven Development, AI agents, agent skills, MCP, prompt engineering, GitHub Copilot',
+        es: 'Spec-Driven Development, agentes, skills, MCP, prompt engineering, GitHub Copilot',
+      },
     },
     {
       label: { en: 'Communication', es: 'Comunicación' },

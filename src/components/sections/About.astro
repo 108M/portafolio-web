@@ -9,44 +9,39 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const facts =
+  lang === 'es'
+    ? [
+        { label: 'Formación', value: 'UPNA — Ing. Informática' },
+        { label: 'Actualmente', value: 'Máster Ciberseguridad' },
+        { label: 'Ubicación', value: 'Navarra, España' },
+        { label: 'Especialidad', value: 'GRC y Blue Team' },
+      ]
+    : [
+        { label: 'Education', value: 'UPNA — Computer Engineering' },
+        { label: 'Currently', value: 'MSc Cybersecurity' },
+        { label: 'Based in', value: 'Navarra, España' },
+        { label: 'Focus', value: 'GRC & Blue Team' },
+      ];
 ---
 
 <section
   id="about"
-  class="nb-border border-t-0 border-x-0 border-b-2"
+  class="nb-border border-t-0 border-x-0 border-b-2 xl:border-r-2 py-16 md:py-20 px-6 md:px-12 flex flex-col"
 >
-  <div class="max-w-5xl p-8 md:p-16 lg:p-24 flex flex-col justify-center">
-    <SectionTitle title={t('about.title')} index="01" />
-    <p class="reveal text-lg leading-relaxed max-w-2xl">
-      {t('about.body')}
-    </p>
+  <SectionTitle title={t('about.title')} index="01" />
+  <p class="reveal text-lg leading-relaxed max-w-2xl">
+    {t('about.body')}
+  </p>
 
-    <!-- Quick facts -->
-    <dl class="reveal mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="nb-border nb-shadow p-4">
-        <dt class="text-label text-[var(--color-muted)] mb-1">
-          {lang === 'en' ? 'Education' : 'Formación'}
-        </dt>
-        <dd class="font-bold">UPNA — {lang === 'en' ? 'Computer Engineering' : 'Ing. Informática'}</dd>
+  <!-- Quick facts -->
+  <dl class="reveal mt-10 xl:mt-auto xl:pt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+    {facts.map((fact) => (
+      <div class="nb-border nb-shadow bg-[var(--color-white)] p-4">
+        <dt class="text-label text-[var(--color-muted)] mb-1">{fact.label}</dt>
+        <dd class="font-bold">{fact.value}</dd>
       </div>
-      <div class="nb-border nb-shadow p-4">
-        <dt class="text-label text-[var(--color-muted)] mb-1">
-          {lang === 'en' ? 'Currently' : 'Actualmente'}
-        </dt>
-        <dd class="font-bold">{lang === 'en' ? 'MSc Cybersecurity' : 'Máster Ciberseguridad'}</dd>
-      </div>
-      <div class="nb-border nb-shadow p-4">
-        <dt class="text-label text-[var(--color-muted)] mb-1">
-          {lang === 'en' ? 'Based in' : 'Ubicación'}
-        </dt>
-        <dd class="font-bold">Navarra, España</dd>
-      </div>
-      <div class="nb-border nb-shadow p-4">
-        <dt class="text-label text-[var(--color-muted)] mb-1">
-          {lang === 'en' ? 'Focus' : 'Especialidad'}
-        </dt>
-        <dd class="font-bold">{lang === 'en' ? 'Security & Systems' : 'Seguridad & Sistemas'}</dd>
-      </div>
-    </dl>
-  </div>
+    ))}
+  </dl>
 </section>

@@ -1,5 +1,6 @@
 ---
 import SectionTitle from '@/components/ui/SectionTitle.astro';
+import Skills from '@/components/Skills.astro';
 import Tag from '@/components/ui/Tag.astro';
 import { experience } from '@/data/experience';
 import { useTranslations } from '@/i18n/ui';
@@ -19,9 +20,12 @@ const base = lang === 'es' ? '/es' : '';
   class="nb-border border-t-0 border-x-0 border-b-2 py-24 md:py-32 px-6 md:px-12"
 >
   <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20">
-    <!-- Left: title + intro (sticky on desktop) -->
-    <div class="lg:sticky lg:top-24 self-start">
+    <!-- Left: title + skills (sticky on tall desktops; on mobile the skills go last) -->
+    <div class="contents lg:block self-start lg:[@media(min-height:850px)]:sticky lg:top-24 min-w-0">
       <SectionTitle title={t('experience.title')} index="03" />
+      <div class="order-last">
+        <Skills lang={lang} />
+      </div>
     </div>
 
     <!-- Right: timeline -->

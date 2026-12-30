@@ -1,0 +1,93 @@
+---
+import Tag from '@/components/ui/Tag.astro';
+import type { Lang } from '@/types';
+
+interface Props {
+  lang: Lang;
+}
+
+interface Skill {
+  name: string;
+  text: string;
+  tags?: string[];
+  link?: { label: string; slug: string };
+}
+
+const { lang } = Astro.props;
+const base = lang === 'es' ? '/es' : '';
+
+const content: { title: string; skills: Skill[] } = {
+  en: {
+    title: 'Skills',
+    skills: [
+      {
+        name: 'Communication',
+        text: 'One of my strengths: speaking in public, presenting technical work and explaining it to people without a technical background.',
+      },
+      {
+        name: 'Building with AI',
+        text: 'I work from a specification, use agents with their own skills and tools, and review and test what they produce. It was the subject of my final-degree project, graded 10/10.',
+        tags: ['Spec-Driven Development', 'Agents', 'Skills', 'MCP', 'GitHub Copilot'],
+        link: { label: 'View the project', slug: 'chatbot-openai-fullstack' },
+      },
+      {
+        name: 'Working with clients',
+        text: 'At iAR I took features from start to finish, with real clients and deadlines.',
+      },
+      {
+        name: 'Languages',
+        text: 'Spanish and Basque (native), English (B2 certified).',
+      },
+    ],
+  },
+  es: {
+    title: 'Habilidades',
+    skills: [
+      {
+        name: 'Comunicación',
+        text: 'Uno de mis puntos fuertes: hablar en público, presentar trabajo técnico y explicarlo a personas sin perfil técnico.',
+      },
+      {
+        name: 'Desarrollo con IA',
+        text: 'Parto de una especificación, uso agentes con skills y herramientas propias, y reviso y pruebo lo que generan. Fue el tema de mi TFG, calificado con un 10.',
+        tags: ['Spec-Driven Development', 'Agentes', 'Skills', 'MCP', 'GitHub Copilot'],
+        link: { label: 'Ver el proyecto', slug: 'chatbot-openai-fullstack' },
+      },
+      {
+        name: 'Trato con clientes',
+        text: 'En iAR llevé funcionalidades de principio a fin, con clientes y plazos reales.',
+      },
+      {
+        name: 'Idiomas',
+        text: 'Castellano y euskera (nativos), inglés (B2 certificado).',
+      },
+    ],
+  },
+}[lang];
+---
+
+<div class="reveal nb-border nb-shadow bg-[var(--color-white)]">
+  <h3 class="text-2xl font-bold leading-tight px-5 py-4">{content.title}</h3>
+
+  <ul class="list-none">
+    {content.skills.map((skill) => (
+      <li class="px-5 py-4 border-t border-[var(--color-subtle)]">
+        <h4 class="font-bold leading-tight">{skill.name}</h4>
+        <p class="mt-1 text-sm leading-relaxed">{skill.text}</p>
+        {skill.tags && (
+          <div class="flex flex-wrap gap-2 mt-3">
+            {skill.tags.map((tag) => <Tag label={tag} />)}
+          </div>
+        )}
+        {skill.link && (
+          <a
+            href={`${base}/projects/${skill.link.slug}`}
+            class="inline-block mt-3 text-sm font-bold underline underline-offset-4 decoration-2 hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)]"
+          >
+            {skill.link.label} →
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>

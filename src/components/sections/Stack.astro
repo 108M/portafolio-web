@@ -43,12 +43,12 @@ const initial = usable.find((i) => i.name === 'Sigma') ?? usable[0];
 
 <section
   id="stack"
-  class="nb-border border-t-0 border-x-0 border-b-2 py-16 md:py-20 px-6 md:px-12 nb-texture"
+  class="nb-border border-t-0 border-x-0 border-b-2 py-16 md:py-20 px-6 md:px-12 nb-texture min-w-0"
 >
   <SectionTitle title={t('stack.title')} index="02" />
 
   <div class="stack-panel reveal nb-border nb-shadow-lg bg-[var(--color-white)]">
-    <div class="grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
+    <div>
       {panels.map((panel) => (
         <div class:list={['stack-groups', panel.focus && 'is-focus']}>
           {panel.groups.map((group) => (
@@ -136,15 +136,23 @@ const initial = usable.find((i) => i.name === 'Sigma') ?? usable[0];
   .is-focus {
     background: var(--color-ink);
     color: var(--color-paper);
-    justify-content: center;
-    gap: 0.5rem;
-    padding-block: 0.75rem;
+    padding-block: 0.5rem;
+  }
+  @media (min-width: 640px) {
+    .is-focus {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .is-focus h3 {
     color: var(--color-green);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
   }
   .is-focus li > * {
-    font-size: 1.1875rem;
+    font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.4;
   }
