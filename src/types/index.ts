@@ -32,7 +32,8 @@ export interface Experience {
 
 export interface TechItem {
   name: string;
-  category: 'language' | 'framework' | 'tool' | 'ai' | 'security';
+  category: 'language' | 'framework' | 'tool' | 'ai' | 'blueteam' | 'grc';
+  aliases?: string[]; // other names used in project tags
 }
 
 export type Lang = 'en' | 'es';

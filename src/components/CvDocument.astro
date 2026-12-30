@@ -18,7 +18,7 @@ const h = {
     experience: 'Experience',
     education: 'Education',
     projects: 'Projects',
-    skills: 'Technical Skills',
+    skills: 'Skills',
     languages: 'Languages',
   },
   es: {
@@ -26,18 +26,28 @@ const h = {
     experience: 'Experiencia',
     education: 'Formación',
     projects: 'Proyectos',
-    skills: 'Habilidades técnicas',
+    skills: 'Habilidades',
     languages: 'Idiomas',
   },
 }[lang];
 
-const cvProjects = cv.projects
-  .map((slug) => projects.find((p) => p.slug === slug))
-  .filter((p) => p !== undefined);
+const cvProjects = cv.projects.flatMap((slug) => {
+  const own = cv.cvOnlyProjects.find((p) => p.slug === slug);
+  if (own) return [{ title: own.title[lang], tags: own.tags[lang], year: own.year, bullets: own.features[lang] }];
+  const p = projects.find((p) => p.slug === slug);
+  if (!p) return [];
+  const highlight = cv.projectHighlights[slug];
+  return [{ title: p.title, tags: highlight?.tags ?? p.tags, year: p.year, bullets: (highlight ?? p.features)[lang] }];
+});
+
+const skills = cv.skills.map((s) => ({
+  label: s.label[lang],
+  items: typeof s.items === 'string' ? s.items : s.items[lang],
+}));
 
 const title = `${cv.name} — CV`;
 const description = `${cv.name} · ${cv.headline[lang]}`;
-const keywords = cv.skills.map((s) => s.items).join(', ');
+const keywords = skills.map((s) => s.items).join(', ');
 ---
 
 <!doctype html>
@@ -50,7 +60,7 @@ const keywords = cv.skills.map((s) => s.items).join(', ');
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <meta name="robots" content="noindex, nofollow" />
-    <style is:global>
+    <style is:inline>
       @page { size: A4; margin: 8mm 14mm; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { background: #fff; color: #111; }
@@ -146,11 +156,11 @@ const keywords = cv.skills.map((s) => s.items).join(', ');
       {cvProjects.map((p) => (
         <div class="entry">
           <div class="row">
-            <span><span class="entry-title">{p.title}</span> | <span class="sub">{(cv.projectHighlights[p.slug]?.tags ?? p.tags).join(', ')}</span></span>
+            <span><span class="entry-title">{p.title}</span> | <span class="sub">{p.tags.join(', ')}</span></span>
             <span class="right">{p.year}</span>
           </div>
           <ul>
-            {(cv.projectHighlights[p.slug] ?? p.features)[lang].slice(0, cv.projectBullets).map((f) => <li>{f}</li>)}
+            {p.bullets.slice(0, cv.projectBullets).map((f) => <li>{f}</li>)}
           </ul>
         </div>
       ))}
@@ -158,8 +168,8 @@ const keywords = cv.skills.map((s) => s.items).join(', ');
 
     <section class="skills">
       <h2>{h.skills}</h2>
-      {cv.skills.map((s) => (
-        <p><strong>{s.label[lang]}:</strong> {s.items}</p>
+      {skills.map((s) => (
+        <p><strong>{s.label}:</strong> {s.items}</p>
       ))}
     </section>
 

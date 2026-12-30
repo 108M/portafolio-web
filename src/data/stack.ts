@@ -19,7 +19,7 @@ export const stack: TechItem[] = [
   { name: 'Expo',         category: 'framework' },
   { name: 'Tailwind CSS', category: 'framework' },
 
-  // Tools, cloud & AI
+  // Cloud & tools
   { name: 'Docker',         category: 'tool' },
   { name: 'Git',            category: 'tool' },
   { name: 'GitHub Actions', category: 'tool' },
@@ -29,21 +29,31 @@ export const stack: TechItem[] = [
   { name: 'Supabase',       category: 'tool' },
   { name: 'Firebase',       category: 'tool' },
   { name: 'Playwright',     category: 'tool' },
-  { name: 'OpenAI',         category: 'tool' },
-  { name: 'ElevenLabs',     category: 'tool' },
-  { name: 'RAG',            category: 'tool' },
-  { name: 'Embeddings',     category: 'tool' },
-  { name: 'Vector DBs',     category: 'tool' },
-  { name: 'OCR',            category: 'tool' },
 
-  // Security
-  { name: 'DevSecOps',     category: 'security' },
-  { name: 'Suricata',      category: 'security' },
-  { name: 'Sigma',         category: 'security' },
-  { name: 'Elastic SIEM',  category: 'security' },
-  { name: 'MITRE ATT&CK',  category: 'security' },
-  { name: 'IEC 62443',     category: 'security' },
-  { name: 'Modbus',        category: 'security' },
-  { name: 'Wireshark',     category: 'security' },
-  { name: 'nmap',          category: 'security' },
+  // AI & data
+  { name: 'OpenAI',         category: 'ai' },
+  { name: 'ElevenLabs',     category: 'ai' },
+  { name: 'RAG',            category: 'ai' },
+  { name: 'Embeddings',     category: 'ai' },
+  { name: 'Vector DBs',     category: 'ai' },
+  { name: 'OCR',            category: 'ai' },
+
+  // Blue Team
+  { name: 'Elastic SIEM', category: 'blueteam', aliases: ['Elastic Security'] },
+  { name: 'Sigma',        category: 'blueteam' },
+  { name: 'Suricata',     category: 'blueteam' },
+  { name: 'MITRE ATT&CK', category: 'blueteam' },
+  { name: 'DevSecOps',    category: 'blueteam' },
+  { name: 'Modbus',       category: 'blueteam' },
+  { name: 'Atomic Red Team', category: 'blueteam' },
+  { name: 'EQL', category: 'blueteam' },
+
+  // Governance, risk & compliance
+  { name: 'IEC 62443',   category: 'grc' },
+  { name: 'CRA',         category: 'grc' },
+  { name: 'ENS',         category: 'grc' },
+  { name: 'GDPR / RGPD', category: 'grc' },
+  { name: 'DORA',        category: 'grc' },
+  { name: 'PCI DSS',     category: 'grc' },
+  { name: 'ISO 22301',   category: 'grc' },
 ];

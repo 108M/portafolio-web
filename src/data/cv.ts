@@ -22,8 +22,8 @@ interface CvEducation {
 export const cv = {
   name: 'Markel Álvarez Alonso',
   headline: {
-    en: 'Software Engineer & Cybersecurity',
-    es: 'Ingeniero de Software & Ciberseguridad',
+    en: 'Cybersecurity & Software Engineering',
+    es: 'Ciberseguridad e Ingeniería de Software',
   } as LocalizedString,
   contact: {
     phone: '+34 717 701 874',
@@ -34,10 +34,23 @@ export const cv = {
     website: 'markel108.dev',
   },
   summary: {
-    en: "Computer Engineer (UPNA) currently studying a Master's in Cybersecurity. Professional experience building production AI systems — LLM voice agents, RAG with OCR and vector search, AI-driven web automation — on Azure, Docker and GitHub Actions. Hands-on projects in detection engineering (Sigma, Elastic), OT/ICS (IEC 62443, Suricata) and DevSecOps.",
-    es: 'Ingeniero Informático (UPNA) cursando el Máster en Ciberseguridad. Experiencia profesional desarrollando sistemas de IA en producción — agentes de voz con LLM, RAG con OCR y búsqueda vectorial, automatización web con IA — sobre Azure, Docker y GitHub Actions. Proyectos prácticos de ingeniería de detección (Sigma, Elastic), OT/ICS (IEC 62443, Suricata) y DevSecOps.',
+    en: "Computer Engineer (UPNA) studying a Master's in Cybersecurity, with an interest in GRC and Blue Team. Joining Ingeteam in February 2027 as an intern in cybersecurity compliance and assurance. Hands-on projects in detection engineering (Sigma, Elastic), OT/ICS security (IEC 62443, Suricata), DevSecOps and regulatory compliance (ENS, GDPR, DORA). Previous professional experience building production AI systems on Azure and Docker.",
+    es: 'Ingeniero Informático (UPNA) cursando el Máster en Ciberseguridad, con interés en GRC y Blue Team. En febrero de 2027 me incorporo a Ingeteam en prácticas de cumplimiento y aseguramiento de ciberseguridad. Proyectos prácticos de ingeniería de detección (Sigma, Elastic), seguridad OT/ICS (IEC 62443, Suricata), DevSecOps y cumplimiento normativo (ENS, RGPD, DORA). Experiencia profesional previa desarrollando sistemas de IA en producción sobre Azure y Docker.',
   } as LocalizedString,
   experience: [
+    {
+      title: {
+        en: 'Cybersecurity Legal Compliance and Assurance (Intern)',
+        es: 'Cybersecurity Legal Compliance and Assurance (Prácticas)',
+      },
+      organization: 'Ingeteam',
+      location: 'Sarriguren',
+      period: { en: 'Feb 2027 – Jun 2027', es: 'Feb 2027 – Jun 2027' },
+      bullets: {
+        en: ['Starting 1 February 2027: full-time internship (650 h) in cybersecurity regulatory compliance and assurance.'],
+        es: ['Incorporación el 1 de febrero de 2027: 650 h a jornada completa en cumplimiento y aseguramiento de ciberseguridad.'],
+      },
+    },
     {
       title: { en: 'AI Software Engineer', es: 'AI Software Engineer' },
       organization: 'Industrial Augmented Reality (iAR) — iAItech',
@@ -64,15 +77,11 @@ export const cv = {
           'Designed conversational flows (prompts, state, conditional responses) for an autonomous phone AI platform and tuned NLP for noisy, colloquial calls (TypeScript, Azure Cognitive Services).',
           'Extended a natural-language-to-SQL tool with PDF ingestion: image preprocessing, OCR, embeddings into a vector database and semantic search combined with SQL data (Python, Docker).',
           'Built an AI-driven RPA with Playwright that breaks a goal into steps and navigates the web autonomously, with retries, UI-change detection and audit logs.',
-          'Developed a KPI analytics module for conversation logs (success rate, resolution time, drop-off points) with dashboards to guide product improvements.',
-          'Migrated an existing product to a new scalable architecture, with integration tests guaranteeing identical behaviour; reported QA issues in Azure DevOps.',
         ],
         es: [
           'Diseño de flujos conversacionales (prompts, estados, respuestas condicionales) para una plataforma de IA telefónica autónoma y ajuste de PLN para llamadas con ruido y lenguaje coloquial (TypeScript, Azure Cognitive Services).',
           'Ampliación de una herramienta de lenguaje natural a SQL con ingesta de PDFs: preprocesado de imagen, OCR, embeddings en base de datos vectorial y búsqueda semántica combinada con datos SQL (Python, Docker).',
           'Desarrollo de un RPA con IA en Playwright que descompone un objetivo en pasos y navega la web de forma autónoma, con reintentos, detección de cambios de UI y logs de auditoría.',
-          'Módulo de analítica de KPIs sobre logs de conversación (tasa de éxito, tiempo de resolución, puntos de abandono) con dashboards para guiar mejoras de producto.',
-          'Migración de un producto a una nueva arquitectura escalable, con tests de integración que garantizan el mismo comportamiento; reporte de incidencias de QA en Azure DevOps.',
         ],
       },
     },
@@ -94,13 +103,35 @@ export const cv = {
       location: 'Pamplona',
       period: { en: '2021 – 2026', es: '2021 – 2026' },
       detail: {
-        en: 'Thesis: "The AI Paradigm Applied to Software Development: Research on AI-Based Methodologies and Tools to Enrich the Development Lifecycle". Includes a multimodal chatbot prototype (React, FastAPI, OpenAI, ElevenLabs).',
-        es: 'TFG: «Paradigma de la IA aplicada al desarrollo de software: Investigación sobre metodologías y herramientas basadas en IA para enriquecer el ciclo de desarrollo». Incluye un prototipo de chatbot multimodal (React, FastAPI, OpenAI, ElevenLabs).',
+        en: 'Thesis (grade: 10/10): "The AI Paradigm Applied to Software Development: Research on AI-Based Methodologies and Tools to Enrich the Development Lifecycle". Multimodal chatbot prototype (React, FastAPI).',
+        es: 'TFG (calificación: 10): «Paradigma de la IA aplicada al desarrollo de software: Investigación sobre metodologías y herramientas basadas en IA para enriquecer el ciclo de desarrollo». Prototipo de chatbot multimodal (React, FastAPI).',
       },
     },
   ] as CvEducation[],
-  // Slugs from projects.ts, in display order
-  projects: ['detection-as-code', 'laboratorio-ot-ics', 'pipeline-devsecops', 'todo-uni'],
+  // Slugs from projects.ts or cvOnlyProjects, in display order
+  projects: ['detection-as-code', 'grc-case', 'laboratorio-ot-ics', 'pipeline-devsecops'],
+  // Projects that appear in the CV but have no page on the site
+  cvOnlyProjects: [
+    {
+      slug: 'grc-case',
+      title: {
+        en: "GRC Case Study: Payment Platform (Master's, team of 4)",
+        es: 'Caso práctico GRC: plataforma de pagos (Máster, grupo de 4)',
+      },
+      tags: { en: ['ENS', 'GDPR', 'DORA', 'AI Act', 'ISO 22301'], es: ['ENS', 'RGPD', 'DORA', 'ISO 22301'] },
+      year: '2026',
+      features: {
+        en: [
+          'Risk analysis (42 risks), BIA with RTO/RPO, gap analysis of 58 ENS controls and a 38-action remediation plan',
+          'DPIA, international transfer assessment (TIA), ICT third-party risk under DORA and AI Act classification',
+        ],
+        es: [
+          'Análisis de 42 riesgos, BIA con RTO/RPO, análisis de brecha de 58 medidas del ENS y plan de 38 acciones',
+          'EIPD, transferencias internacionales (TIA), proveedores TIC (DORA) y clasificación según el Reglamento de IA',
+        ],
+      },
+    },
+  ],
   // How many feature bullets to show per project
   projectBullets: 2,
   // CV-specific tags and bullets, used instead of the project's own when present
@@ -119,6 +150,17 @@ export const cv = {
   } as Record<string, { tags: string[]; en: string[]; es: string[] }>,
   skills: [
     {
+      label: { en: 'GRC', es: 'GRC' },
+      items: {
+        en: 'ENS, GDPR, DORA, PCI DSS, AI Act, CRA, IEC 62443, risk analysis, BIA (ISO 22301), gap analysis, DPIA',
+        es: 'ENS, RGPD, DORA, PCI DSS, CRA, IEC 62443, Reglamento de IA, análisis de riesgos, BIA (ISO 22301), EIPD',
+      },
+    },
+    {
+      label: { en: 'Blue Team', es: 'Blue Team' },
+      items: 'Sigma, Elastic SIEM, DevSecOps, Suricata, MITRE ATT&CK, Modbus TCP, nftables, Wireshark, nmap',
+    },
+    {
       label: { en: 'Languages', es: 'Lenguajes' },
       items: 'Python, TypeScript, JavaScript, C, Java, SQL, Bash',
     },
@@ -135,10 +177,13 @@ export const cv = {
       items: 'LLM, RAG, Embeddings, Vector DBs, OCR, NLP, OpenAI API, ElevenLabs, Playwright (RPA)',
     },
     {
-      label: { en: 'Security', es: 'Seguridad' },
-      items: 'Sigma, Elastic SIEM, DevSecOps, Suricata IDS, MITRE ATT&CK, IEC 62443, Modbus TCP, nftables, Wireshark, nmap',
+      label: { en: 'Communication', es: 'Comunicación' },
+      items: {
+        en: "Public speaking, technical presentations and explaining technical topics to non-technical audiences",
+        es: 'Exposición en público, presentaciones técnicas y explicación de temas técnicos a público no técnico',
+      },
     },
-  ] as { label: LocalizedString; items: string }[],
+  ] as { label: LocalizedString; items: string | LocalizedString }[],
   languages: [
     { name: { en: 'Spanish', es: 'Castellano' }, level: { en: 'Native', es: 'Nativo' } },
     { name: { en: 'Basque', es: 'Euskera' }, level: { en: 'Native', es: 'Nativo' } },

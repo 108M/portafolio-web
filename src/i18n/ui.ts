@@ -38,9 +38,11 @@ export const ui = {
     'stack.title':      'Stack',
     'stack.languages':  'Languages',
     'stack.frameworks': 'Frameworks',
-    'stack.tools':      'Tools & Cloud',
+    'stack.tools':      'Cloud & Tools',
     'stack.ai':         'AI & Data',
-    'stack.security':   'Security',
+    'stack.blueteam':   'Blue Team',
+    'stack.grc':        'GRC',
+    'stack.usedIn':     'Used in',
 
     // Experience
     'experience.title':     'Experience',
@@ -118,9 +120,11 @@ export const ui = {
     'stack.title':      'Stack',
     'stack.languages':  'Lenguajes',
     'stack.frameworks': 'Frameworks',
-    'stack.tools':      'Herramientas y cloud',
+    'stack.tools':      'Cloud y tools',
     'stack.ai':         'IA y datos',
-    'stack.security':   'Seguridad',
+    'stack.blueteam':   'Blue Team',
+    'stack.grc':        'GRC',
+    'stack.usedIn':     'Dónde lo he usado',
 
     // Experience
     'experience.title':     'Experiencia',

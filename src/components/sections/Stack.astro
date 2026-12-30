@@ -1,9 +1,9 @@
 ---
 import SectionTitle from '@/components/ui/SectionTitle.astro';
-import Tag from '@/components/ui/Tag.astro';
+import { projects } from '@/data/projects';
 import { stack } from '@/data/stack';
 import { useTranslations } from '@/i18n/ui';
-import type { Lang } from '@/types';
+import type { Lang, TechItem } from '@/types';
 
 interface Props {
   lang: Lang;
@@ -11,32 +11,201 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const base = lang === 'es' ? '/es' : '';
+
+// Projects where each technology was used, matched by tag
+const items = stack.map((item, i) => {
+  const names = [item.name, ...(item.aliases ?? [])];
+  return {
+    ...item,
+    id: `stack-use-${i}`,
+    usedIn: projects.filter((p) => names.some((n) => p.tags.includes(n) || p.language === n)),
+  };
+});
+const byCategory = (c: TechItem['category']) => items.filter((i) => i.category === c);
 
 const groups = [
-  { label: t('stack.languages'),  items: stack.filter((i) => i.category === 'language') },
-  { label: t('stack.frameworks'), items: stack.filter((i) => i.category === 'framework') },
-  { label: t('stack.tools'),      items: stack.filter((i) => i.category === 'tool') },
-  { label: t('stack.security'),   items: stack.filter((i) => i.category === 'security') },
+  { label: t('stack.blueteam'),   items: byCategory('blueteam'),  focus: true },
+  { label: t('stack.grc'),        items: byCategory('grc'),       focus: true },
+  { label: t('stack.languages'),  items: byCategory('language'),  focus: false },
+  { label: t('stack.frameworks'), items: byCategory('framework'), focus: false },
+  { label: t('stack.tools'),      items: byCategory('tool'),      focus: false },
+  { label: t('stack.ai'),         items: byCategory('ai'),        focus: false },
 ];
+const panels = [
+  { focus: true,  groups: groups.filter((g) => g.focus) },
+  { focus: false, groups: groups.filter((g) => !g.focus) },
+];
+
+const usable = items.filter((i) => i.usedIn.length > 0);
+const initial = usable.find((i) => i.name === 'Sigma') ?? usable[0];
 ---
 
 <section
   id="stack"
-  class="nb-border border-t-0 border-x-0 border-b-2 py-24 md:py-32 px-6 md:px-12 nb-texture"
+  class="nb-border border-t-0 border-x-0 border-b-2 py-16 md:py-20 px-6 md:px-12 nb-texture"
 >
   <SectionTitle title={t('stack.title')} index="02" />
 
-  <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-[2px] nb-border nb-shadow-lg bg-[var(--color-ink)]">
-    {groups.map((group, i) => (
-      <div class="bg-[var(--color-white)] p-6 md:p-8">
-        <h3 class="text-label mb-6 flex items-center gap-3">
-          <span class="text-[var(--color-muted)]">0{i + 1}</span>
-          {group.label}
-        </h3>
-        <div class="flex flex-wrap gap-2">
-          {group.items.map((item) => <Tag label={item.name} />)}
+  <div class="stack-panel reveal nb-border nb-shadow-lg bg-[var(--color-white)]">
+    <div class="grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
+      {panels.map((panel) => (
+        <div class:list={['stack-groups', panel.focus && 'is-focus']}>
+          {panel.groups.map((group) => (
+            <div class="stack-group">
+              <h3 class="text-label">{group.label}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li>
+                    {item.usedIn.length > 0 ? (
+                      <button type="button" aria-controls={item.id} aria-pressed={item === initial ? 'true' : 'false'}>
+                        {item.name}
+                      </button>
+                    ) : (
+                      <span>{item.name}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
+
+    <!-- Where the selected technology was used -->
+    <div class="stack-uses" aria-live="polite">
+      {usable.map((item) => (
+        <p id={item.id} hidden={item !== initial}>
+          <span class="text-label text-[var(--color-muted)]">{t('stack.usedIn')}</span>
+          <strong>{item.name}</strong>
+          <span aria-hidden="true">→</span>
+          {item.usedIn.map((p) => (
+            <a href={`${base}/projects/${p.slug}`}>{p.title}</a>
+          ))}
+        </p>
+      ))}
+    </div>
   </div>
 </section>
+
+<style>
+  .stack-groups {
+    display: flex;
+    flex-direction: column;
+  }
+  .stack-group {
+    padding: 1rem 1.25rem;
+  }
+  .stack-group h3 {
+    color: var(--color-muted);
+    margin-bottom: 0.375rem;
+  }
+  .stack-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 0.25rem;
+    margin-left: -0.375rem;
+  }
+  .stack-group li > * {
+    display: block;
+    padding: 0.125rem 0.375rem;
+    font-weight: 500;
+  }
+
+  /* Rest of the stack: thin ruled rows, label on the left */
+  .stack-groups:not(.is-focus) .stack-group {
+    flex: 1;
+  }
+  .stack-groups:not(.is-focus) .stack-group + .stack-group {
+    border-top: 1px solid var(--color-subtle);
+  }
+  @media (min-width: 640px) {
+    .stack-groups:not(.is-focus) .stack-group {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+    .stack-groups:not(.is-focus) h3 {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Security: the focus, inverted and larger */
+  .is-focus {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    justify-content: center;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+  }
+  .is-focus h3 {
+    color: var(--color-green);
+  }
+  .is-focus li > * {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* Technologies linked to a project */
+  .stack-group button {
+    cursor: pointer;
+    text-decoration: underline dotted 1.5px;
+    text-underline-offset: 5px;
+    transition: background-color 80ms ease, color 80ms ease;
+  }
+  .stack-group button:hover,
+  .stack-group button[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+  .is-focus button:hover,
+  .is-focus button[aria-pressed='true'] {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .stack-group button:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 2px;
+  }
+
+  .stack-uses {
+    position: sticky;
+    bottom: 0;
+    background: var(--color-white);
+    border-top: var(--border-ink);
+    padding: 0.75rem 1.25rem;
+  }
+  .stack-uses p:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+  }
+  .stack-uses a {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .stack-uses a:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.stack-panel button[aria-controls]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        const active = b === button;
+        b.setAttribute('aria-pressed', String(active));
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !active;
+      });
+    }),
+  );
+</script>
