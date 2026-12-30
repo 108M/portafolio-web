@@ -51,13 +51,13 @@ const keywords = cv.skills.map((s) => s.items).join(', ');
     <meta name="keywords" content={keywords} />
     <meta name="robots" content="noindex, nofollow" />
     <style is:global>
-      @page { size: A4; margin: 10mm 14mm; }
+      @page { size: A4; margin: 8mm 14mm; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { background: #fff; color: #111; }
       body {
         font-family: Arial, Helvetica, sans-serif;
         font-size: 9.4pt;
-        line-height: 1.26;
+        line-height: 1.2;
         max-width: 182mm;
         margin: 0 auto;
       }
@@ -73,15 +73,15 @@ const keywords = cv.skills.map((s) => s.items).join(', ');
         letter-spacing: 0.8pt;
         border-bottom: 1px solid #111;
         padding-bottom: 1.5pt;
-        margin: 7pt 0 3pt;
+        margin: 6pt 0 3pt;
       }
-      .entry { margin-bottom: 4pt; break-inside: avoid; }
+      .entry { margin-bottom: 3pt; break-inside: avoid; }
       .row { display: flex; justify-content: space-between; gap: 8pt; }
       .row .right { white-space: nowrap; }
       .entry-title { font-weight: bold; }
       .sub { font-style: italic; }
       ul { margin: 2pt 0 0 13pt; }
-      li { margin-bottom: 1pt; }
+      li { margin-bottom: 0.4pt; }
       .skills p, .langs p { margin-bottom: 1.5pt; }
     </style>
   </head>
@@ -146,11 +146,11 @@ const keywords = cv.skills.map((s) => s.items).join(', ');
       {cvProjects.map((p) => (
         <div class="entry">
           <div class="row">
-            <span><span class="entry-title">{p.title}</span> | <span class="sub">{p.tags.join(', ')}</span></span>
+            <span><span class="entry-title">{p.title}</span> | <span class="sub">{(cv.projectHighlights[p.slug]?.tags ?? p.tags).join(', ')}</span></span>
             <span class="right">{p.year}</span>
           </div>
           <ul>
-            {p.features[lang].slice(0, cv.projectBullets).map((f) => <li>{f}</li>)}
+            {(cv.projectHighlights[p.slug] ?? p.features)[lang].slice(0, cv.projectBullets).map((f) => <li>{f}</li>)}
           </ul>
         </div>
       ))}

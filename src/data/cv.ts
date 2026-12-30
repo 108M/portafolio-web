@@ -34,8 +34,8 @@ export const cv = {
     website: 'markel108.dev',
   },
   summary: {
-    en: "Computer Engineer (UPNA) currently studying a Master's in Cybersecurity. Professional experience building production AI systems — LLM voice agents, RAG with OCR and vector search, AI-driven web automation — on Azure, Docker and GitHub Actions. Hands-on security projects in OT/ICS (IEC 62443, Suricata, MITRE ATT&CK) and DevSecOps.",
-    es: 'Ingeniero Informático (UPNA) cursando el Máster en Ciberseguridad. Experiencia profesional desarrollando sistemas de IA en producción — agentes de voz con LLM, RAG con OCR y búsqueda vectorial, automatización web con IA — sobre Azure, Docker y GitHub Actions. Proyectos prácticos de seguridad OT/ICS (IEC 62443, Suricata, MITRE ATT&CK) y DevSecOps.',
+    en: "Computer Engineer (UPNA) currently studying a Master's in Cybersecurity. Professional experience building production AI systems — LLM voice agents, RAG with OCR and vector search, AI-driven web automation — on Azure, Docker and GitHub Actions. Hands-on projects in detection engineering (Sigma, Elastic), OT/ICS (IEC 62443, Suricata) and DevSecOps.",
+    es: 'Ingeniero Informático (UPNA) cursando el Máster en Ciberseguridad. Experiencia profesional desarrollando sistemas de IA en producción — agentes de voz con LLM, RAG con OCR y búsqueda vectorial, automatización web con IA — sobre Azure, Docker y GitHub Actions. Proyectos prácticos de ingeniería de detección (Sigma, Elastic), OT/ICS (IEC 62443, Suricata) y DevSecOps.',
   } as LocalizedString,
   experience: [
     {
@@ -100,9 +100,23 @@ export const cv = {
     },
   ] as CvEducation[],
   // Slugs from projects.ts, in display order
-  projects: ['laboratorio-ot-ics', 'pipeline-devsecops', 'todo-uni'],
+  projects: ['detection-as-code', 'laboratorio-ot-ics', 'pipeline-devsecops', 'todo-uni'],
   // How many feature bullets to show per project
   projectBullets: 2,
+  // CV-specific tags and bullets, used instead of the project's own when present
+  projectHighlights: {
+    'detection-as-code': {
+      tags: ['Python', 'Sigma', 'Elastic Security', 'EQL', 'MITRE ATT&CK', 'Atomic Red Team', 'CI/CD'],
+      en: [
+        'Sigma rules tested in CI against real attack telemetry, converted to EQL and deployed to Elastic Security',
+        'Public MITRE ATT&CK coverage report on every merge; own attack captures from a Windows 11 lab VM',
+      ],
+      es: [
+        'Reglas Sigma probadas en CI contra telemetría de ataque real, convertidas a EQL y desplegadas en Elastic Security',
+        'Informe público de cobertura MITRE ATT&CK en cada merge; capturas de ataque propias en una VM Windows 11',
+      ],
+    },
+  } as Record<string, { tags: string[]; en: string[]; es: string[] }>,
   skills: [
     {
       label: { en: 'Languages', es: 'Lenguajes' },
@@ -122,7 +136,7 @@ export const cv = {
     },
     {
       label: { en: 'Security', es: 'Seguridad' },
-      items: 'DevSecOps, Suricata IDS, MITRE ATT&CK for ICS, IEC 62443, Modbus TCP, nftables, Wireshark, nmap',
+      items: 'Sigma, Elastic SIEM, DevSecOps, Suricata IDS, MITRE ATT&CK, IEC 62443, Modbus TCP, nftables, Wireshark, nmap',
     },
   ] as { label: LocalizedString; items: string }[],
   languages: [
